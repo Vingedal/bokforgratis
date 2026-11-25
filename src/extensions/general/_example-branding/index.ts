@@ -12,6 +12,7 @@ registerBrandingService({
   // privacyEmail: 'privacy@yourbrand.se',
   // securityEmail: 'security@yourbrand.se',
   // appUrl: 'https://app.yourbrand.se',
+  // sourceRepoUrl: 'https://github.com/you/your-brand', // AGPL: link your fork's source
   // logoPath: '/api/extensions/ext/_example-branding/assets/logo.svg',
   // faviconPath: '/api/extensions/ext/_example-branding/assets/favicon.ico',
   // appleTouchIconPath: '/api/extensions/ext/_example-branding/assets/apple-touch-icon-192.png',
