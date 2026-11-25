@@ -8,7 +8,13 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { generateBrandingList, generatePageServices, type Manifest } from '../generate-extension-registry'
+import {
+  generateBrandingList,
+  generatePageServices,
+  generateSectorDefinitions,
+  listsInCatalogue,
+  type Manifest,
+} from '../generate-extension-registry'
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))))
 
@@ -102,5 +108,31 @@ describe('generatePageServices', () => {
     ) as Manifest
 
     expect(generatePageServices([skatteverket])).toContain("from '@/extensions/general/skatteverket/page-services'")
+  })
+})
+
+/** The slugs a generated sector-definitions module lists as Tillägg cards. */
+function catalogueSlugs(source: string): string[] {
+  return [...source.matchAll(/"slug": "([^"]+)"/g)].map((match) => match[1])
+}
+
+describe('generateSectorDefinitions', () => {
+  it('leaves a branding-only extension out of the Tillägg catalogue, while branding-list still imports it', () => {
+    const enabled = [manifest('email'), manifest('your-brand', { branding: true })]
+
+    expect(catalogueSlugs(generateSectorDefinitions(enabled))).toEqual(['email'])
+    expect(imports(generateBrandingList(enabled))).toEqual(["import '@/extensions/general/your-brand'"])
+  })
+
+  it('keeps a branding extension that also has a workspace to open', () => {
+    const enabled = [manifest('your-brand', { branding: true, workspace: '@/extensions/general/your-brand/Workspace' })]
+
+    expect(catalogueSlugs(generateSectorDefinitions(enabled))).toEqual(['your-brand'])
+  })
+
+  it('lists every extension that does not declare branding', () => {
+    expect(listsInCatalogue(manifest('email'))).toBe(true)
+    expect(listsInCatalogue(manifest('stripe', { branding: false }))).toBe(true)
+    expect(listsInCatalogue(manifest('your-brand', { branding: true }))).toBe(false)
   })
 })

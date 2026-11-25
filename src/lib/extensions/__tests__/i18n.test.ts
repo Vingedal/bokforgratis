@@ -5,6 +5,7 @@ import { PuzzlePieceIcon } from '@/components/icons'
 import sv from '@/messages/sv.json'
 import en from '@/messages/en.json'
 import { resolveIcon } from '../icon-resolver'
+import { listsInCatalogue } from '@/scripts/generate-extension-registry'
 import {
   extensionDescriptionKey,
   extensionLongDescriptionKey,
@@ -24,14 +25,25 @@ const ENABLED: string[] = JSON.parse(
   readFileSync(resolve(__dirname, '../../../../extensions.config.json'), 'utf8'),
 ).extensions
 
-type Manifest = { id: string; definition: { icon: string; quickAction?: { icon?: string } } }
+type Manifest = {
+  id: string
+  branding?: boolean
+  workspace: string | null
+  definition: { icon: string; quickAction?: { icon?: string } }
+}
 
 /** Every real manifest; directories starting with _ are templates. */
-const MANIFESTS: Manifest[] = readdirSync(EXTENSIONS_DIR, { withFileTypes: true })
+const REAL_MANIFESTS: Manifest[] = readdirSync(EXTENSIONS_DIR, { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && !entry.name.startsWith('_'))
   .map((entry) => join(EXTENSIONS_DIR, entry.name, 'manifest.json'))
   .filter((file) => existsSync(file))
   .map((file) => JSON.parse(readFileSync(file, 'utf8')) as Manifest)
+
+/** A branding-only extension renders no card, so it needs no card icon or texts. */
+const BRANDING_ONLY = new Set(REAL_MANIFESTS.filter((m) => !listsInCatalogue(m)).map((m) => m.id))
+
+/** The manifests that render a card on the Tillägg page. */
+const MANIFESTS: Manifest[] = REAL_MANIFESTS.filter((m) => !BRANDING_ONLY.has(m.id))
 
 describe('extension icons', () => {
   it.each(MANIFESTS.map((m) => [m.id, m] as const))('%s has its own icon', (_id, manifest) => {
@@ -46,7 +58,7 @@ describe('extension texts', () => {
   const svTexts = sv.extensions as Record<string, string>
   const enTexts = en.extensions as Record<string, string>
 
-  it.each(ENABLED)('%s is translated in both languages', (slug) => {
+  it.each(ENABLED.filter((slug) => !BRANDING_ONLY.has(slug)))('%s is translated in both languages', (slug) => {
     const keys = [extensionNameKey(slug), extensionDescriptionKey(slug), extensionLongDescriptionKey(slug)]
     for (const key of keys) {
       expect(key).not.toBeNull()
