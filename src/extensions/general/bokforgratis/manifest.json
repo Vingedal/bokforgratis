@@ -1,0 +1,20 @@
+{
+  "id": "bokforgratis",
+  "sector": "general",
+  "exportName": "bokforgratisBrandingExtension",
+  "entryPoint": "@/extensions/general/bokforgratis",
+  "workspace": null,
+  "branding": true,
+  "requiredEnvVars": [],
+  "optionalEnvVars": [],
+  "npmDependencies": [],
+  "definition": {
+    "name": "BokförGratis branding",
+    "category": "operations",
+    "icon": "Palette",
+    "dataPattern": "core",
+    "readsCoreTables": [],
+    "description": "Brands the app as BokförGratis, run by Vingedal Consulting AB.",
+    "longDescription": "Whitelabel branding for the BokförGratis deployment: app name, legal entity, contact addresses, icons and PWA colors. The icons live in public/brand/bokforgratis/. See docs/WHITELABEL.md."
+  }
+}

@@ -32,7 +32,8 @@
           "shopify",
           "zettle",
           "mail",
-          "bolagsverket"
+          "bolagsverket",
+          "bokforgratis"
         ]
       },
       "description": "Extension IDs to enable. Each ID must match a manifest.json in the extensions/ directory."
