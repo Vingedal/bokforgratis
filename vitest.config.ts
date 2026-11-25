@@ -3,6 +3,9 @@ import path from 'path'
 import { workerCount } from './tests/pg/parallel'
 
 const alias = {
+  // Before '@', which would otherwise match first: a fork's branding extension
+  // stays out of the suite (tests/stubs/branding-list.ts says why).
+  '@/lib/extensions/_generated/branding-list': path.resolve(__dirname, 'tests/stubs/branding-list.ts'),
   '@/tests': path.resolve(__dirname, 'tests'),
   '@/scripts': path.resolve(__dirname, 'scripts'),
   '@': path.resolve(__dirname, 'src'),
