@@ -32,6 +32,13 @@ export interface BrandingConfig {
 
   // URLs
   appUrl: string
+  /**
+   * Where the running code's source is published: the "Källkod" link on the
+   * login, signup and legal pages. AGPL-3.0 section 13 requires a modified
+   * version offered over a network to offer its own source, so a fork points
+   * this at its own repository.
+   */
+  sourceRepoUrl: string
 
   // Asset paths
   logoPath: string
@@ -71,6 +78,7 @@ const DEFAULT_BRANDING: BrandingConfig = {
   securityEmail: 'support@accounted.se',
   authEmailFrom: 'noreply@gnubok.se',
   appUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://app.gnubok.se',
+  sourceRepoUrl: 'https://github.com/erp-mafia/accounted',
   // The visible brand mark now renders as text via <BrandWordmark>; this
   // image path is kept as a fallback for any surface still using <Image>
   // (e.g. PWA-style metadata that demands a concrete file).
@@ -113,6 +121,7 @@ function readEnvOverrides(): Partial<BrandingConfig> {
   if (env.BRANDING_SECURITY_EMAIL) o.securityEmail = env.BRANDING_SECURITY_EMAIL
   if (env.NEXT_PUBLIC_BRANDING_AUTH_EMAIL_FROM) o.authEmailFrom = env.NEXT_PUBLIC_BRANDING_AUTH_EMAIL_FROM
   if (env.NEXT_PUBLIC_APP_URL) o.appUrl = env.NEXT_PUBLIC_APP_URL
+  if (env.NEXT_PUBLIC_BRANDING_SOURCE_URL) o.sourceRepoUrl = env.NEXT_PUBLIC_BRANDING_SOURCE_URL
   if (env.NEXT_PUBLIC_BRANDING_LOGO_PATH) o.logoPath = env.NEXT_PUBLIC_BRANDING_LOGO_PATH
   if (env.NEXT_PUBLIC_BRANDING_FAVICON_PATH) o.faviconPath = env.NEXT_PUBLIC_BRANDING_FAVICON_PATH
   if (env.NEXT_PUBLIC_BRANDING_APPLE_ICON_PATH) o.appleTouchIconPath = env.NEXT_PUBLIC_BRANDING_APPLE_ICON_PATH

@@ -17,6 +17,7 @@ const ENV_KEYS = [
   'NEXT_PUBLIC_BRANDING_MANIFEST_BG_COLOR',
   'NEXT_PUBLIC_BRANDING_HIDDEN_NAV',
   'NEXT_PUBLIC_BRANDING_NAV_DENSITY',
+  'NEXT_PUBLIC_BRANDING_SOURCE_URL',
 ] as const
 
 describe('branding service', () => {
@@ -57,6 +58,16 @@ describe('branding service', () => {
     expect(b.manifestBackgroundColor).toBe('#ffffff')
     expect(b.hiddenNavHrefs).toEqual([])
     expect(b.navDensity).toBe('standard')
+    expect(b.sourceRepoUrl).toBe('https://github.com/erp-mafia/accounted')
+  })
+
+  it('lets a fork point the source-code link at its own repository', async () => {
+    process.env.NEXT_PUBLIC_BRANDING_SOURCE_URL = 'https://github.com/example/fork'
+    const { getBranding, registerBrandingService } = await import('../service')
+    expect(getBranding().sourceRepoUrl).toBe('https://github.com/example/fork')
+
+    registerBrandingService({ sourceRepoUrl: 'https://github.com/example/branded' })
+    expect(getBranding().sourceRepoUrl).toBe('https://github.com/example/branded')
   })
 
   it('accepts NEXT_PUBLIC_BRANDING_NAV_DENSITY=slim', async () => {

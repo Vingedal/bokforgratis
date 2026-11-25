@@ -45,6 +45,7 @@ All branding can be set via env vars. Public ones use `NEXT_PUBLIC_BRANDING_*` (
 | `BRANDING_SECURITY_EMAIL` | `securityEmail` | `support@accounted.se` |
 | `NEXT_PUBLIC_BRANDING_AUTH_EMAIL_FROM` | `authEmailFrom`: From address Supabase Auth sends verification / reset emails from. Used to pre-populate the `from:` query on the "open in Gmail" button after signup. Set to whatever you configured in your Supabase Auth SMTP. | `noreply@gnubok.se` |
 | `NEXT_PUBLIC_APP_URL` | `appUrl` | `https://app.gnubok.se` |
+| `NEXT_PUBLIC_BRANDING_SOURCE_URL` | `sourceRepoUrl`: the "Källkod" link on the login, signup and legal pages. AGPL-3.0 section 13 requires a modified version you offer over a network to offer its own source, so point it at your fork. | `https://github.com/erp-mafia/accounted` |
 | `NEXT_PUBLIC_BRANDING_LOGO_PATH` | `logoPath` | `/accounted-icon.png` |
 | `NEXT_PUBLIC_BRANDING_FAVICON_PATH` | `faviconPath` | `/favicon.ico` |
 | `NEXT_PUBLIC_BRANDING_APPLE_ICON_PATH` | `appleTouchIconPath` | `/icons/icon-192.png` |
