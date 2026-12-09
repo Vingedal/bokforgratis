@@ -1,9 +1,11 @@
 import { resolve, join } from 'path'
 import { readdirSync, readFileSync } from 'fs'
+import { listsInCatalogue } from '@/scripts/generate-extension-registry'
 
 /**
  * Build EXTENSION_DEFINITIONS from manifest.json files so the test
- * is independent of extensions.config.json.
+ * is independent of extensions.config.json. Like the generator, it leaves
+ * out branding-only extensions, which get no card.
  */
 function buildDefinitionsFromManifests(): Record<string, unknown[]> {
   const extensionsDir = resolve(__dirname, '../../../extensions')
@@ -16,6 +18,7 @@ function buildDefinitionsFromManifests(): Record<string, unknown[]> {
         walk(fullPath)
       } else if (entry.name === 'manifest.json') {
         const manifest = JSON.parse(readFileSync(fullPath, 'utf-8'))
+        if (!listsInCatalogue(manifest)) continue
         const sector: string = manifest.sector
         if (!result[sector]) result[sector] = []
         result[sector].push({
@@ -41,8 +44,8 @@ import {
 } from '../sectors'
 
 describe('extension definitions', () => {
-  it('should have 18 total extensions', () => {
-    expect(getAllExtensions().length).toBe(18)
+  it('should have 17 total extensions', () => {
+    expect(getAllExtensions().length).toBe(17)
   })
 
   it('should have unique slugs', () => {

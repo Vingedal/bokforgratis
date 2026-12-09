@@ -150,10 +150,20 @@ function generateWorkspaceMap(manifests: Manifest[]): string {
   ].join('\n')
 }
 
-function generateSectorDefinitions(manifests: Manifest[]): string {
+/**
+ * Whether an enabled extension gets a card on the Tillägg page. A fork's
+ * branding extension must be enabled for branding-list to import it, but with
+ * no workspace it has nothing for a user to open, so it stays out of the
+ * catalogue instead of showing every user a card about the fork's own brand.
+ */
+export function listsInCatalogue(m: Pick<Manifest, 'branding' | 'workspace'>): boolean {
+  return !(m.branding === true && !m.workspace)
+}
+
+export function generateSectorDefinitions(manifests: Manifest[]): string {
   // Group by sector
   const bySector = new Map<string, Manifest[]>()
-  for (const m of manifests) {
+  for (const m of manifests.filter(listsInCatalogue)) {
     const existing = bySector.get(m.sector) ?? []
     existing.push(m)
     bySector.set(m.sector, existing)
