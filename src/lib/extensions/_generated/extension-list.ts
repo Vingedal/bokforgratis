@@ -18,6 +18,7 @@ import { shopifyExtension } from '@/extensions/general/shopify'
 import { nyehandelExtension } from '@/extensions/general/nyehandel'
 import { zettleExtension } from '@/extensions/general/zettle'
 import { mailExtension } from '@/extensions/general/mail'
+import { bokforgratisBrandingExtension } from '@/extensions/general/bokforgratis'
 
 export const FIRST_PARTY_EXTENSIONS: Extension[] = [
   calendarExtension,
@@ -38,4 +39,5 @@ export const FIRST_PARTY_EXTENSIONS: Extension[] = [
   nyehandelExtension,
   zettleExtension,
   mailExtension,
+  bokforgratisBrandingExtension,
 ]

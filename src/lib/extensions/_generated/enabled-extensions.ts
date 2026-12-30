@@ -19,4 +19,5 @@ export const ENABLED_EXTENSION_IDS: ReadonlySet<string> = new Set([
   'nyehandel',
   'zettle',
   'mail',
+  'bokforgratis',
 ])
